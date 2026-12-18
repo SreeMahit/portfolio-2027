@@ -1,8 +1,13 @@
 :root {
-  font-family: system-ui, sans-serif;
+  color-scheme: dark;
+  background: #22201f;
+  color: #f7f2ec;
+  font-family: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -10,8 +15,104 @@ body {
   margin: 0;
 }
 
-main {
-  max-width: 72rem;
+.portfolio {
+  display: grid;
+  align-content: center;
+  width: min(26rem, 100% - 3rem);
+  min-height: 100dvh;
   margin-inline: auto;
-  padding: clamp(1rem, 5vw, 4rem);
+  padding-block: 2.5rem;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.portfolio h1 {
+  margin: 0 0 0.65rem;
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.portfolio p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.15rem;
+  margin-block-start: 0.4rem;
+}
+
+.work {
+  display: grid;
+  gap: 1.625rem;
+  margin-block-start: 2.65rem;
+}
+
+.portfolio a,
+.email-copy button {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.17em;
+}
+
+.portfolio a:hover,
+.email-copy button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.portfolio a:focus-visible,
+.email-copy button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+.email-copy {
+  position: relative;
+}
+
+.email-copy button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.copy-toast {
+  --toast-start: 0.75rem;
+  --toast-end: -1rem;
+  position: absolute;
+  inset-block-end: 85%;
+  inset-inline-start: 50%;
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: 0.875rem;
+  animation: copy-toast 1.9s ease-out both;
+}
+
+@keyframes copy-toast {
+  from {
+    opacity: 0;
+    translate: -50% var(--toast-start);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    translate: -50% var(--toast-end);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-toast {
+    --toast-start: 0rem;
+    --toast-end: 0rem;
+  }
 }
